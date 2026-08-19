@@ -318,7 +318,8 @@ export default function App() {
             <div className="gallery">
               <Figure n="4" src="12_denial_by_wage_band.png"
                       title="Initial denial rate by band of offered wage relative to prevailing wage">
-                Employers paying closest to the prevailing wage are denied most often.
+                Denial peaks just above the prevailing wage, not at it: 14.9% at the
+                floor against 21.3% in the 1.00–1.05 band. The gradient is not monotonic.
               </Figure>
               <Figure n="5" src="14_shap_bar_wages.png"
                       title="Mean absolute SHAP feature importance with wage features included">
@@ -326,7 +327,8 @@ export default function App() {
               </Figure>
               <Figure n="6" src="05_size_decile.png"
                       title="Initial denial rate by decile of employer petition volume">
-                Larger sponsors are denied less — the screening prediction.
+                Denial rate by petition volume. Not the clean decline the screening
+                account would predict.
               </Figure>
               <Figure n="7" src="03_sector_bars.png"
                       title="Initial denial rate by industry sector">
@@ -362,9 +364,10 @@ export default function App() {
                 a respectable held-out score can still know nothing durable.
               </p>
               <p>
-                <strong>Three.</strong> Wages carry real signal, and the wage distribution
-                itself is the finding — sponsorship concentrated at the legal wage floor,
-                consistently, for six years.
+                <strong>Three.</strong> The wage block adds predictive signal, but the
+                offered-to-prevailing ratio itself is not significant once occupation and
+                employer type are controlled for (p = 0.73). The distribution is the real
+                finding — sponsorship concentrated at the legal floor, six years running.
               </p>
               <p>
                 For someone whose ability to work in this country runs through this
