@@ -381,7 +381,7 @@ button{font:inherit;color:inherit}
 
   <!-- 6 ------------------------------------------------------------------ -->
   <section class="slide" data-sec="Headline"
-    data-note="SLOW DOWN. Distinguish the two tests. Left and bottom: train on all years from 2017 through 2021, remove fiscal year, and predict 2022. The model predicts 14.3 percent versus an actual 3.2 percent, and both R-squared values are negative. Right: train on the previous year only and predict the next. Performance is weak throughout; for 2022, AUC reaches 0.50, so employer ranking is no better than chance. Do not claim that the model identifies a particular policy change. [Sources] temporal_actual_vs_predicted.csv, rolling_temporal.csv, and executed 04_models notebook."
+    data-note="SLOW DOWN. Every result on this slide uses all available prior years and removes fiscal year. The expanding-window table repeats the test for each next year. For FY2022, the model trained on FY2017–FY2021 predicts 14.3 percent versus an actual 3.2 percent. The large numbers are FY2022 test R-squared values for predicting exact employer-year denial rates; negative means worse than assigning every employer-year the FY2022 average. AUC reaches 0.50, so employer ranking is no better than chance. Do not claim that the model identifies a particular policy change. [Sources] temporal_actual_vs_predicted.csv, rolling_temporal.csv, and executed 04_models notebook."
     data-budget="1:00">
     <div class="inner">
       <p class="eyebrow"><span class="n">05</span> Finding 2 · forward in time</p>
@@ -423,22 +423,23 @@ button{font:inherit;color:inherit}
       </div>
       <div class="tw roll">
         <table>
-          <thead><tr><th>Train &#8594; test</th><th>R&#178;</th><th>AUC</th><th>Actual</th><th>Predicted</th></tr></thead>
+          <thead><tr><th>All prior &#8594; test</th><th>R&#178;</th><th>AUC</th><th>Actual</th><th>Predicted</th></tr></thead>
           <tbody>
-            <tr><td>2017 &#8594; 2018</td><td class="n">0.03</td><td class="n">0.65</td><td class="n">23.0%</td><td class="n">14.9%</td></tr>
-            <tr><td>2018 &#8594; 2019</td><td class="n">0.05</td><td class="n">0.67</td><td class="n">19.7%</td><td class="n">24.0%</td></tr>
-            <tr><td>2019 &#8594; 2020</td><td class="n">&#8722;0.05</td><td class="n">0.67</td><td class="n">11.8%</td><td class="n">19.5%</td></tr>
-            <tr><td>2020 &#8594; 2021</td><td class="n">&#8722;0.18</td><td class="n">0.56</td><td class="n">5.1%</td><td class="n">10.9%</td></tr>
-            <tr class="hi"><td>2021 &#8594; 2022</td><td class="n">&#8722;0.04</td><td class="n">0.50</td><td class="n">3.2%</td><td class="n">4.8%</td></tr>
+            <tr><td>FY2017 &#8594; FY2018</td><td class="n">0.03</td><td class="n">0.65</td><td class="n">23.0%</td><td class="n">14.9%</td></tr>
+            <tr><td>&#8804;FY2018 &#8594; FY2019</td><td class="n">0.07</td><td class="n">0.68</td><td class="n">19.7%</td><td class="n">22.1%</td></tr>
+            <tr><td>&#8804;FY2019 &#8594; FY2020</td><td class="n">&#8722;0.07</td><td class="n">0.68</td><td class="n">11.8%</td><td class="n">20.6%</td></tr>
+            <tr><td>&#8804;FY2020 &#8594; FY2021</td><td class="n">&#8722;0.57</td><td class="n">0.59</td><td class="n">5.1%</td><td class="n">17.3%</td></tr>
+            <tr class="hi"><td>&#8804;FY2021 &#8594; FY2022</td><td class="n">&#8722;0.71</td><td class="n">0.50</td><td class="n">3.2%</td><td class="n">14.3%</td></tr>
           </tbody>
         </table>
-        <p class="note">Rolling test: train on the previous year only, then predict the next. By 2022, employer ranking is no better than chance.</p>
+        <p class="note">Expanding-window test: train on every available prior year, then predict the next without fiscal year.</p>
       </div>
       </div>
       <div class="r2">
-        <div><dt>OLS · FY2017–FY2021 &#8594; FY2022</dt><dd>&#8722;0.618</dd></div>
-        <div><dt>LightGBM · FY2017–FY2021 &#8594; FY2022</dt><dd>&#8722;0.709</dd></div>
+        <div><dt>FY2022 test R&#178; · OLS</dt><dd>&#8722;0.618</dd></div>
+        <div><dt>FY2022 test R&#178; · LightGBM</dt><dd>&#8722;0.709</dd></div>
       </div>
+      <p class="note">Negative R&#178; means worse employer-year predictions than assigning everyone the FY2022 average.</p>
     </div>
   </section>
 
