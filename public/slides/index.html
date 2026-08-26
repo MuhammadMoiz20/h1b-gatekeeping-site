@@ -245,6 +245,8 @@ svg.chart{width:100%;height:auto;margin-top:clamp(.8rem,2.5vh,1.6rem);
 .split .tw{margin-top:clamp(1rem,3vh,1.8rem)}
 .shap-fig{max-width:none;margin-top:clamp(1rem,3vh,1.8rem)}.shap-fig img{max-height:44vh;border:0;background:transparent}
 @media (max-width:50rem){.split{grid-template-columns:1fr}}
+.roll{margin-top:0}.roll table{font-size:clamp(.6rem,1.05vw,.85rem)}.roll th,.roll td{padding:.38rem .7rem .38rem 0}.roll .note{margin-top:.7rem;max-width:none}
+.split svg.chart{margin-top:0}
 /* Static PDF exports should not show interactive controls that cannot work. */
 :root[data-export="true"] #clock,
 :root[data-export="true"] #help{visibility:hidden}
@@ -383,7 +385,8 @@ button{font:inherit;color:inherit}
     data-budget="1:00">
     <div class="inner">
       <p class="eyebrow"><span class="n">05</span> Finding 2 · forward in time</p>
-      <h2>Finding 2: Models trained through 2021 fail when 2022 is held out.</h2>
+      <h2>Finding 2: Employer features never predict the next year well, and after 2021 not at all.</h2>
+      <div class="split">
       <svg class="chart" viewBox="0 0 720 250" role="img"
            aria-label="Actual mean denial rate falls from 23 percent in 2018 to 3.2 percent in 2022, while the model trained through 2021 predicts a nearly flat 14 percent.">
         <line class="ax" x1="52" y1="210" x2="700" y2="210"></line>
@@ -415,6 +418,20 @@ button{font:inherit;color:inherit}
         <text class="lbl" fill="var(--blue)" x="600" y="205">actual 3.2%</text>
         <text class="lbl" fill="var(--denied)" x="560" y="107">predicted 14.3%</text>
       </svg>
+      <div class="tw roll">
+        <table>
+          <thead><tr><th>Train &#8594; test</th><th>R&#178;</th><th>AUC</th><th>Actual</th><th>Predicted</th></tr></thead>
+          <tbody>
+            <tr><td>2017 &#8594; 2018</td><td class="n">0.03</td><td class="n">0.65</td><td class="n">23.0%</td><td class="n">14.9%</td></tr>
+            <tr><td>2018 &#8594; 2019</td><td class="n">0.05</td><td class="n">0.67</td><td class="n">19.7%</td><td class="n">24.0%</td></tr>
+            <tr><td>2019 &#8594; 2020</td><td class="n">&#8722;0.05</td><td class="n">0.67</td><td class="n">11.8%</td><td class="n">19.5%</td></tr>
+            <tr><td>2020 &#8594; 2021</td><td class="n">&#8722;0.18</td><td class="n">0.56</td><td class="n">5.1%</td><td class="n">10.9%</td></tr>
+            <tr class="hi"><td>2021 &#8594; 2022</td><td class="n">&#8722;0.04</td><td class="n">0.50</td><td class="n">3.2%</td><td class="n">4.8%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">One year ahead, no year feature. The model always guesses last year's level, and by 2022 its ranking is a coin flip.</p>
+      </div>
+      </div>
       <div class="r2">
         <div><dt>OLS, temporal split</dt><dd>&#8722;0.618</dd></div>
         <div><dt>LightGBM, temporal split</dt><dd>&#8722;0.709</dd></div>
