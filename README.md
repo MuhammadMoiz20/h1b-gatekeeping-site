@@ -5,7 +5,7 @@
 The public write-up for a QSS 45 final project (Dartmouth College, Summer 2026) on
 whether USCIS H-1B denials are predictable from employer characteristics.
 
-**Analysis, data, and notebooks:** https://github.com/MuhammadMoiz20/qss45-h1b-final
+**Analysis, data, and notebooks:** https://github.com/MuhammadMoiz20/h1b-gatekeeping
 
 ---
 

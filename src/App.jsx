@@ -3,7 +3,7 @@ import Figure from "./Figure";
 import Rail from "./Rail";
 import { BASELINE, WAGE_MODELS, MATCH_BY_YEAR, YEARS } from "./data";
 
-const REPO = "https://github.com/MuhammadMoiz20/qss45-h1b-final";
+const REPO = "https://github.com/MuhammadMoiz20/h1b-gatekeeping";
 
 export default function App() {
   return (

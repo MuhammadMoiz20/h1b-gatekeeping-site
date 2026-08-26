@@ -1,5 +1,5 @@
 // Every number on this page comes from a clean run of the notebooks in
-// github.com/MuhammadMoiz20/qss45-h1b-final. Nothing here is illustrative.
+// github.com/MuhammadMoiz20/h1b-gatekeeping. Nothing here is illustrative.
 
 export const YEARS = [
   { fy: 2017, initial: 0.131, continuing: 0.052, petitions: 110684 },
