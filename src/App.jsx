@@ -12,7 +12,7 @@ export default function App() {
 
       <header className="wrap masthead">
         <p className="who"><strong>Muhammad Moiz</strong> · QSS 45 · Dartmouth College</p>
-        <p className="who">Summer 2026</p>
+        <p className="who">Summer 2026 · <a href="/slides/">Presentation slides →</a></p>
       </header>
 
       <main>
