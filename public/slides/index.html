@@ -381,14 +381,15 @@ button{font:inherit;color:inherit}
 
   <!-- 6 ------------------------------------------------------------------ -->
   <section class="slide" data-sec="Headline"
-    data-note="SLOW DOWN. 'Train on 2017 through 2021, predict 2022, and remove the year feature. Both models do worse than the R-squared benchmark based on the 2022 mean.' Pause on the negative numbers. 'Employer features alone do not reproduce the large temporal decline.' Do not claim that the model identifies a particular policy change. [Sources] temporal_actual_vs_predicted.csv and executed 04_models notebook."
+    data-note="SLOW DOWN. Distinguish the two tests. Left and bottom: train on all years from 2017 through 2021, remove fiscal year, and predict 2022. The model predicts 14.3 percent versus an actual 3.2 percent, and both R-squared values are negative. Right: train on the previous year only and predict the next. Performance is weak throughout; for 2022, AUC reaches 0.50, so employer ranking is no better than chance. Do not claim that the model identifies a particular policy change. [Sources] temporal_actual_vs_predicted.csv, rolling_temporal.csv, and executed 04_models notebook."
     data-budget="1:00">
     <div class="inner">
       <p class="eyebrow"><span class="n">05</span> Finding 2 · forward in time</p>
-      <h2>Finding 2: Employer features never predict the next year well, and after 2021 not at all.</h2>
+      <h2>Finding 2: Forward prediction is weak, and employer ranking falls to chance in 2022.</h2>
       <div class="split">
+      <div>
       <svg class="chart" viewBox="0 0 720 250" role="img"
-           aria-label="Actual mean denial rate falls from 23 percent in 2018 to 3.2 percent in 2022, while the model trained through 2021 predicts a nearly flat 14 percent.">
+           aria-label="All-prior-years test. Actual mean denial rate falls from 23 percent in 2018 to 3.2 percent in 2022, while the model trained on 2017 through 2021 predicts 14.3 percent for held-out 2022.">
         <line class="ax" x1="52" y1="210" x2="700" y2="210"></line>
         <line class="ax" x1="52" y1="20" x2="52" y2="210"></line>
         <g class="axt" text-anchor="end">
@@ -418,6 +419,8 @@ button{font:inherit;color:inherit}
         <text class="lbl" fill="var(--blue)" x="600" y="205">actual 3.2%</text>
         <text class="lbl" fill="var(--denied)" x="560" y="107">predicted 14.3%</text>
       </svg>
+      <p class="note">All-prior-years test: train on FY2017–FY2021, then predict FY2022 without fiscal year.</p>
+      </div>
       <div class="tw roll">
         <table>
           <thead><tr><th>Train &#8594; test</th><th>R&#178;</th><th>AUC</th><th>Actual</th><th>Predicted</th></tr></thead>
@@ -429,12 +432,12 @@ button{font:inherit;color:inherit}
             <tr class="hi"><td>2021 &#8594; 2022</td><td class="n">&#8722;0.04</td><td class="n">0.50</td><td class="n">3.2%</td><td class="n">4.8%</td></tr>
           </tbody>
         </table>
-        <p class="note">One year ahead, no year feature. The model always guesses last year's level, and by 2022 its ranking is a coin flip.</p>
+        <p class="note">Rolling test: train on the previous year only, then predict the next. By 2022, employer ranking is no better than chance.</p>
       </div>
       </div>
       <div class="r2">
-        <div><dt>OLS, temporal split</dt><dd>&#8722;0.618</dd></div>
-        <div><dt>LightGBM, temporal split</dt><dd>&#8722;0.709</dd></div>
+        <div><dt>OLS · FY2017–FY2021 &#8594; FY2022</dt><dd>&#8722;0.618</dd></div>
+        <div><dt>LightGBM · FY2017–FY2021 &#8594; FY2022</dt><dd>&#8722;0.709</dd></div>
       </div>
     </div>
   </section>
