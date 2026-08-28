@@ -1,21 +1,22 @@
 import DenialField from "./DenialField";
 import Figure from "./Figure";
 import Rail from "./Rail";
-import { BASELINE, WAGE_MODELS, MATCH_BY_YEAR, YEARS } from "./data";
+import { BASELINE, WAGE_MODELS, MATCH_BY_YEAR } from "./data";
 
 const REPO = "https://github.com/MuhammadMoiz20/h1b-gatekeeping";
 
 export default function App() {
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Rail />
 
       <header className="wrap masthead">
         <p className="who"><strong>Muhammad Moiz</strong> · QSS 45 · Dartmouth College</p>
-        <p className="who">Summer 2026 · <a href="/slides/">Presentation slides →</a></p>
+        <p className="who">Summer 2026 · <a href="/slides/">Presented slides (archived) →</a></p>
       </header>
 
-      <main>
+      <main id="main-content">
         {/* ---------------------------------------------------------- hero */}
         <section className="wrap hero">
           <h1>Whether an H-1B petition is denied depends less on who filed it than on <em>when</em>.</h1>
@@ -30,7 +31,7 @@ export default function App() {
         {/* ------------------------------------------------------ question */}
         <section id="question" className="section">
           <div className="wrap">
-            <p className="eyebrow"><span className="num">01</span> The question</p>
+            <h2 className="eyebrow"><span className="num">01</span> The question</h2>
             <div className="col">
               <p className="lede" style={{ marginBottom: "1.6rem" }}>
                 Among initial H-1B petitions filed from FY2017 onward, how well do
@@ -58,7 +59,7 @@ export default function App() {
               </p>
               <p>
                 Each one implies something measurable. This project tests all three
-                against 184,301 employer-years.
+                against 176,404 canonical employer-years.
               </p>
             </div>
           </div>
@@ -67,7 +68,7 @@ export default function App() {
         {/* ---------------------------------------------------------- data */}
         <section id="data" className="section">
           <div className="wrap">
-            <p className="eyebrow"><span className="num">02</span> The data</p>
+            <h2 className="eyebrow"><span className="num">02</span> The data</h2>
             <div className="col">
               <p className="lede" style={{ marginBottom: "1.6rem" }}>
                 Two federal datasets that answer different halves of the question, and
@@ -87,7 +88,7 @@ export default function App() {
 
             <dl className="stats">
               <div><dt>USCIS raw rows</dt><dd>374,253</dd></div>
-              <div><dt>Employer-years</dt><dd>184,301</dd></div>
+              <div><dt>Employer-years</dt><dd>176,404</dd></div>
               <div><dt>Certified LCAs</dt><dd>3.75M</dd></div>
               <div><dt>DOL workbooks</dt><dd>1.8 GB</dd></div>
             </dl>
@@ -121,7 +122,7 @@ export default function App() {
 
             <div className="col">
               <p>
-                That matches <strong>72.6% of employer-years, covering 86.0% of initial
+                That matches <strong>72.0% of employer-years, covering 87.0% of initial
                 petitions</strong>. The gap between those two numbers is the caveat that
                 matters: large sponsors match reliably and single-petition employers
                 often do not, so the wage results describe a sample tilted toward bigger
@@ -131,15 +132,16 @@ export default function App() {
                 Diagnosis, not excuse: half of the unmatched rows have an employer that
                 <em> is</em> in the DOL data, just under a different fiscal year — an LCA
                 is certified months before the petition it supports. Relaxing the join to
-                ±1 year would reach 89.8% of petitions. It was not adopted here because
+                ±1 year would reach 82.7% of employer-years. It was not adopted here because
                 it changes what the wage variables measure.
               </p>
             </div>
 
             <div className="table-scroll">
               <table>
+                <caption>Exact USCIS–DOL match rates by fiscal year</caption>
                 <thead>
-                  <tr><th>Fiscal year</th><th>Employer-years matched</th><th>Petitions covered</th></tr>
+                  <tr><th scope="col">Fiscal year</th><th scope="col">Employer-years matched</th><th scope="col">Petitions covered</th></tr>
                 </thead>
                 <tbody>
                   {MATCH_BY_YEAR.map(([fy, rows, wtd]) => (
@@ -154,7 +156,7 @@ export default function App() {
         {/* -------------------------------------------------------- method */}
         <section id="method" className="section">
           <div className="wrap">
-            <p className="eyebrow"><span className="num">03</span> The method</p>
+            <h2 className="eyebrow"><span className="num">03</span> The method</h2>
             <div className="col">
               <p className="lede" style={{ marginBottom: "1.6rem" }}>
                 A linear model and a gradient-boosted one, on two framings of the same
@@ -174,17 +176,19 @@ export default function App() {
                 year's outcome.
               </p>
               <p>
-                <strong>Two splits.</strong> A random 70/30 split answers "how predictable
-                is this?" A temporal split — train on FY2017–FY2021, test on FY2022, with
-                the year feature dropped — answers the harder question: does any of it
-                transfer across a change in policy?
+                <strong>Two tests.</strong> A sponsor-disjoint 56/14/30 train, validation,
+                and test split asks whether the model works for employers it has never
+                seen. I repeat that split over ten seeds. A temporal test — train through
+                FY2021, test on FY2022, and omit the year feature — asks the harder
+                question: does any of it transfer across a change in policy?
               </p>
             </div>
 
             <div className="table-scroll">
               <table>
+                <caption>Mean performance across ten sponsor-disjoint splits</caption>
                 <thead>
-                  <tr><th>Model</th><th>Target</th><th>Metric</th><th>Held out</th></tr>
+                  <tr><th scope="col">Model</th><th scope="col">Target</th><th scope="col">Metric</th><th scope="col">Held out</th></tr>
                 </thead>
                 <tbody>
                   {BASELINE.map((r, k) => (
@@ -196,8 +200,8 @@ export default function App() {
               </table>
             </div>
             <p className="fine col">
-              Modest, and that is the substantive result: employer characteristics
-              explain some of the variance in denial outcomes, not most of it.
+              These are ten-split means. Employer characteristics explain meaningful
+              variation within familiar years, but not a stable rule that travels forward.
             </p>
 
             <Figure n="1" src="01_denial_rate_timeseries.png"
@@ -213,35 +217,32 @@ export default function App() {
         {/* -------------------------------------------------------- result */}
         <section id="result" className="section night">
           <div className="wrap">
-            <p className="eyebrow"><span className="num">04</span> The result</p>
+            <h2 className="eyebrow"><span className="num">04</span> The result</h2>
             <div className="col">
               <h2 style={{ fontSize: "clamp(1.9rem, 5vw, 2.9rem)", marginBottom: "1.3rem" }}>
                 Nothing learned before the regime change survives it.
               </h2>
               <p className="lede">
                 Trained on FY2017–FY2021 and asked to predict FY2022, both models do
-                worse than guessing the training average for every single employer-year.
+                worse than assigning the FY2022 mean to every employer-year.
               </p>
             </div>
 
             <dl className="r2">
-              <div><dt>OLS, temporal split</dt><dd>−0.618</dd></div>
-              <div><dt>LightGBM, temporal split</dt><dd>−0.709</dd></div>
+              <div><dt>WLS, temporal test</dt><dd>−1.720</dd></div>
+              <div><dt>LightGBM, temporal test</dt><dd>−1.240</dd></div>
             </dl>
 
             <div className="col" style={{ marginTop: "2.5rem" }}>
               <p>
-                Note which model does worse. The more flexible one. That is the signature
-                of a level shift rather than a modelling deficiency: LightGBM learned the
-                FY2017–FY2021 denial regime more precisely, and is therefore more
-                confidently wrong about FY2022.
+                The negative scores come from a level shift. The pre-2022 LightGBM model
+                predicts an 11.6% denial rate in FY2022; the observed rate is 2.2%.
+                Employer profiles retain some ordering, but the model misses the level.
               </p>
               <p>
-                This is the street-level bureaucracy prediction, confirmed about as
-                sharply as observational data allows. The features that sort employers
-                within a regime carry almost no information across one, because the
-                binding variable is not the employer. It is the guidance the adjudicator
-                is working under.
+                This supports the street-level bureaucracy account, but it is not a
+                causal policy estimate. Fiscal year also absorbs changes in case mix,
+                applicant selection, and economic conditions.
               </p>
             </div>
 
@@ -256,16 +257,16 @@ export default function App() {
         {/* ---------------------------------------------------- wage result */}
         <section className="section">
           <div className="wrap">
-            <p className="eyebrow">Wages</p>
+            <h2 className="eyebrow">Wages</h2>
             <div className="col">
               <h3 style={{ fontSize: "1.6rem", marginBottom: "1.1rem" }}>
                 The typical sponsor pays the floor, exactly
               </h3>
               <p>
-                Median offered-to-prevailing wage ratio: <strong>1.036</strong>. The 25th
-                percentile is <strong>1.000</strong>, and 27.9% of employer-years pay the
-                legal minimum to the dollar. And for the median employer-year,{" "}
-                <em>every</em> certified position sits at prevailing-wage level I or II.
+                The median offered-to-prevailing wage ratio is <strong>1.035</strong>, and
+                27.9% of matched employer-years offer at or below the prevailing wage.
+                The share of certified positions at wage levels I or II falls from 79.1%
+                in 2017 to 60.8% in 2022, but remains a majority in every year.
               </p>
               <p>
                 That is the Costa and Hira (2020) wage-arbitrage finding, reproduced here
@@ -274,10 +275,10 @@ export default function App() {
               </p>
             </div>
 
-            <Figure n="3" src="10_wage_ratio_hist.png"
-                    title="Distribution of median offered wage divided by median prevailing wage per employer-year">
-              Offered wage relative to prevailing wage, per employer-year. The spike at
-              exactly 1.0 is not a rounding artifact.
+            <Figure n="3" src="10_11_wage_panels.png"
+                    title="Offered wages and prevailing-wage levels among exact USCIS–DOL matches">
+              The left panel shows offered pay relative to prevailing pay; the right
+              panel shows the position-weighted share at wage levels I or II by year.
             </Figure>
 
             <div className="col">
@@ -292,8 +293,9 @@ export default function App() {
 
             <div className="table-scroll">
               <table>
+                <caption>Mean model performance on the exact-match wage sample</caption>
                 <thead>
-                  <tr><th>Model</th><th>Features</th><th>R²</th><th>AUC</th></tr>
+                  <tr><th scope="col">Model</th><th scope="col">Features</th><th scope="col">R²</th><th scope="col">AUC</th></tr>
                 </thead>
                 <tbody>
                   {WAGE_MODELS.map((r, k) => (
@@ -325,10 +327,10 @@ export default function App() {
                       title="Mean absolute SHAP feature importance with wage features included">
                 What the model actually leans on once wages are available.
               </Figure>
-              <Figure n="6" src="05_size_decile.png"
-                      title="Initial denial rate by decile of employer petition volume">
-                Denial rate by petition volume. Not the clean decline the screening
-                account would predict.
+              <Figure n="6" src="05_size_band.png"
+                      title="Initial denial rate by employer petition-volume band">
+                Denial is not monotonic in sponsor size, so the screening prediction
+                receives only partial support.
               </Figure>
               <Figure n="7" src="03_sector_bars.png"
                       title="Initial denial rate by industry sector">
@@ -342,7 +344,7 @@ export default function App() {
         {/* ------------------------------------------------------ takeaway */}
         <section id="takeaway" className="section">
           <div className="wrap">
-            <p className="eyebrow"><span className="num">05</span> The takeaway</p>
+            <h2 className="eyebrow"><span className="num">05</span> The takeaway</h2>
             <div className="col">
               <h2 style={{ fontSize: "clamp(1.9rem, 5vw, 2.9rem)", marginBottom: "1.4rem" }}>
                 A lottery you can partly predict, inside a regime you cannot.
@@ -365,9 +367,10 @@ export default function App() {
               </p>
               <p>
                 <strong>Three.</strong> The wage block adds predictive signal, but the
-                offered-to-prevailing ratio itself is not significant once occupation and
-                employer type are controlled for (p = 0.73). The distribution is the real
-                finding — sponsorship concentrated at the legal floor, six years running.
+                offered-to-prevailing ratio is not significant in WLS after controls
+                (p = 0.141), although a fractional-logit robustness check finds a negative
+                association (p = 0.001). The functional form matters; the concentration
+                near the wage floor is the more stable finding.
               </p>
               <p>
                 For someone whose ability to work in this country runs through this

@@ -15,7 +15,7 @@
   --muted: #b8b7b0;
   --rule: #e6e5e0;
 
-  --blue: #2a78d6;
+  --blue: #1764b2;
   --denied: #eb6834;
   --green: #1baf7a;
   --night: #111a2b;
@@ -60,6 +60,17 @@ a:focus-visible, button:focus-visible {
   border-radius: 2px;
 }
 img { max-width: 100%; height: auto; display: block; }
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.55rem 0.8rem;
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: translateY(0); }
 
 /* --- utility type ------------------------------------------------------- */
 .eyebrow {
@@ -213,6 +224,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* --- data tables -------------------------------------------------------- */
 .table-scroll { overflow-x: auto; margin: 2rem 0; }
 table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 0.78rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.6rem; }
 th, td { text-align: left; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 th { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; color: var(--ink-2); }
 td.num { font-variant-numeric: tabular-nums; }
@@ -307,7 +319,9 @@ tr.emph td { color: var(--ink); font-weight: 700; }
   font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ink-2);
+  background: rgba(252, 252, 251, 0.94);
+  padding: 0.18rem 0.35rem;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -328,7 +342,7 @@ tr.emph td { color: var(--ink); font-weight: 700; }
 
 /* The rail is fixed and crosses both the light and inverted sections, so it
    cannot use --ink for its active state. Orange reads on both grounds. */
-.rail a:hover, .rail a.on { color: var(--denied); }
+.rail a:hover, .rail a.on { color: #a63d16; }
 
 /* --- narrow-viewport corrections ---------------------------------------- */
 h1, h2, h3 { overflow-wrap: break-word; }

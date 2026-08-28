@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { YEARS } from "./data";
 
 const N = 1000;
@@ -7,27 +7,21 @@ const N = 1000;
    reused for every year, a petition denied at a 2.2% rate is also denied at
    24% -- the field nests instead of reshuffling, so what you watch is the
    regime moving, not new random numbers. */
-function useThresholds() {
-  return useMemo(() => {
-    let s = 45;                                   // same seed as the analysis
-    const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
-    return Array.from({ length: N }, r);
-  }, []);
-}
+const THRESHOLDS = Array.from({ length: N }, (_, k) =>
+  Math.abs(Math.sin((k + 46) * 12.9898) * 43758.5453) % 1
+);
 
 export default function DenialField() {
-  const thresholds = useThresholds();
-  const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [i, setI] = useState(reducedMotion ? YEARS.length - 2 : 0);
+  const [playing, setPlaying] = useState(!reducedMotion);
   const ref = useRef(null);
 
   // Advance once through the years on first view, then stop and hand over.
   useEffect(() => {
     if (!playing) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stop = YEARS.length - 2;              // FY2022; FY2023 is partial
-    if (reduced) { setI(stop); setPlaying(false); return; }
-    if (i >= stop) { setPlaying(false); return; }
+    if (i >= stop) return;
     const t = setTimeout(() => setI((v) => v + 1), i === 0 ? 1100 : 850);
     return () => clearTimeout(t);
   }, [i, playing]);
@@ -51,7 +45,7 @@ export default function DenialField() {
 
       <div className="field-grid" role="img"
            aria-label={`A grid of 1,000 marks. In fiscal year ${year.fy}, ${denied} are struck, representing a ${(year.initial * 100).toFixed(1)} percent initial denial rate.`}>
-        {thresholds.map((t, k) => (
+        {THRESHOLDS.map((t, k) => (
           <span key={k} className={t < year.initial ? "denied" : undefined} />
         ))}
       </div>
@@ -66,9 +60,9 @@ export default function DenialField() {
       </div>
 
       <p className="fine field-caption">
-        Each mark is one initial H-1B petition, scaled to 1,000. Struck marks were
-        denied. The petitions did not change between these years, and neither did the
-        employers filing them. Pick a year.
+        Each mark represents one initial H-1B petition in a normalized set of 1,000.
+        Struck marks show each year's aggregate denial rate; this keeps the visual scale
+        fixed, not the actual petitions or employers. Pick a year.
       </p>
     </div>
   );

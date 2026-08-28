@@ -12,20 +12,20 @@ export const YEARS = [
 ];
 
 export const BASELINE = [
-  ["OLS", "Initial denial rate", "R²", "0.105"],
-  ["LightGBM", "Initial denial rate", "R²", "0.147"],
+  ["WLS", "Initial denial rate", "R²", "0.303"],
+  ["LightGBM", "Initial denial rate", "R²", "0.414"],
   ["Logistic", "Any initial denial", "AUC", "0.790"],
-  ["LightGBM", "Any initial denial", "AUC", "0.802"],
+  ["LightGBM", "Any initial denial", "AUC", "0.798"],
 ];
 
 export const WAGE_MODELS = [
-  ["OLS", "Baseline", "0.115", "0.824", false],
-  ["OLS", "+ wage block", "0.143", "0.839", false],
-  ["LightGBM", "Baseline", "0.160", "0.833", false],
-  ["LightGBM", "+ wage block", "0.205", "0.850", true],
+  ["WLS / logistic", "Baseline", "0.335", "0.828", false],
+  ["WLS / logistic", "+ wage block", "0.363", "0.844", false],
+  ["LightGBM", "Baseline", "0.458", "0.837", false],
+  ["LightGBM", "+ wage block", "0.512", "0.855", true],
 ];
 
 export const MATCH_BY_YEAR = [
-  [2017, "72.9%", "82.1%"], [2018, "68.0%", "82.3%"], [2019, "68.4%", "85.9%"],
-  [2020, "72.4%", "87.3%"], [2021, "74.3%", "87.4%"], [2022, "80.7%", "89.4%"],
+  [2017, "72.5%", "86.1%"], [2018, "67.2%", "83.3%"], [2019, "67.3%", "86.0%"],
+  [2020, "71.9%", "87.8%"], [2021, "73.7%", "87.8%"], [2022, "80.3%", "90.3%"],
 ];
