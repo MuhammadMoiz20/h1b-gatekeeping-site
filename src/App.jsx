@@ -89,7 +89,7 @@ export default function App() {
             <dl className="stats">
               <div><dt>USCIS raw rows</dt><dd>374,253</dd></div>
               <div><dt>Employer-years</dt><dd>176,404</dd></div>
-              <div><dt>Certified LCAs</dt><dd>3.75M</dd></div>
+              <div><dt>Certified LCAs</dt><dd>3.47M</dd></div>
               <div><dt>DOL workbooks</dt><dd>1.8 GB</dd></div>
             </dl>
 
@@ -265,8 +265,8 @@ export default function App() {
                 Many sponsored jobs cluster near the wage floor
               </h3>
               <p>
-                The median offered-to-prevailing wage ratio is <strong>1.035</strong>, and
-                27.9% of matched employer-years offer at or below the prevailing wage.
+                The median offered-to-prevailing wage ratio is <strong>1.036</strong>, and
+                27.8% of matched employer-years offer at or below the prevailing wage.
                 The share of certified positions at wage levels I or II falls from 79.1%
                 in 2017 to 60.8% in 2022, but remains a majority in every year.
               </p>
@@ -322,9 +322,9 @@ export default function App() {
 
             <div className="gallery">
               <Figure n="4" src="12_denial_by_wage_band.png"
-                      alt="Bar chart showing a non-monotonic relationship between wage ratio and denial: 14.8 percent at or below the prevailing wage and 21.3 percent just above it."
+                      alt="Bar chart showing a non-monotonic relationship between wage ratio and denial: 14.9 percent at or below the prevailing wage and 21.3 percent just above it."
                       title="Initial denial rate by band of offered wage relative to prevailing wage">
-                Denial peaks just above the prevailing wage, not at it: 14.8% at the
+                Denial peaks just above the prevailing wage, not at it: 14.9% at the
                 floor against 21.3% in the 1.00–1.05 band. The gradient is not monotonic.
               </Figure>
               <Figure n="5" src="14_shap_bar_wages.png"
@@ -375,7 +375,7 @@ export default function App() {
               <p>
                 <strong>Three.</strong> The wage block adds predictive signal, but the
                 offered-to-prevailing ratio is not significant in WLS after controls
-                (p = 0.141), although a fractional-logit robustness check finds a negative
+                (p = 0.140), although a fractional-logit robustness check finds a negative
                 association (p = 0.001). The functional form matters; the concentration
                 near the wage floor is the more stable finding.
               </p>

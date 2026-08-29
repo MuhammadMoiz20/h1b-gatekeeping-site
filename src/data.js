@@ -20,7 +20,7 @@ export const BASELINE = [
 
 export const WAGE_MODELS = [
   ["WLS / logistic", "Baseline", "0.335", "0.828", false],
-  ["WLS / logistic", "+ wage block", "0.363", "0.844", false],
+  ["WLS / logistic", "+ wage block", "0.362", "0.845", false],
   ["LightGBM", "Baseline", "0.458", "0.837", false],
   ["LightGBM", "+ wage block", "0.512", "0.855", true],
 ];
