@@ -32,7 +32,7 @@ export default function DenialField() {
   return (
     <div className="field-block" ref={ref}>
       <div className="field-head">
-        <div className="field-readout">
+        <div className="field-readout" aria-live="polite" aria-atomic="true">
           <span className="yr">FY{year.fy}</span>
           <span className="rate">{(year.initial * 100).toFixed(1)}%</span>
           <span className="rate-label">of initial petitions denied</span>

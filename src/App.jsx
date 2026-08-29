@@ -16,14 +16,14 @@ export default function App() {
         <p className="who">Summer 2026 · <a href="/slides/">Presented slides (archived) →</a></p>
       </header>
 
-      <main id="main-content">
+      <main id="main-content" tabIndex="-1">
         {/* ---------------------------------------------------------- hero */}
         <section className="wrap hero">
-          <h1>Whether an H-1B petition is denied depends less on who filed it than on <em>when</em>.</h1>
+          <h1>Employer characteristics helped predict H-1B denials—until the policy environment <em>changed</em>.</h1>
           <p className="lede">
-            Between 2018 and 2022 the initial denial rate fell from 24.3% to 2.2% —
-            an order of magnitude, with no change in the law. This is what that
-            collapse looks like from the petitioner's side of the counter.
+            From FY2018 to FY2022, the initial denial rate fell from 24.3% to 2.2%—
+            an order of magnitude without a statutory change. Models trained on the
+            earlier years missed that collapse.
           </p>
           <DenialField />
         </section>
@@ -40,11 +40,11 @@ export default function App() {
                 denial?
               </p>
               <p>
-                The H-1B visa is the main legal channel through which people with a
-                bachelor's degree or higher enter the U.S. labor market. It is also
-                famously opaque. Employers file, a lottery allocates the cap, USCIS
-                adjudicates, and from the outside the outcome looks random. The
-                question is whether it actually is.
+                The H-1B visa is one of the main routes into U.S. specialty-occupation
+                jobs for workers with a bachelor's degree or its equivalent. For
+                cap-subject cases, a lottery determines who may file; USCIS then makes
+                a separate adjudication decision. I focus on that second stage and ask
+                whether its outcomes are patterned rather than random.
               </p>
               <p>
                 Three ideas make this more than a prediction exercise.
@@ -205,6 +205,7 @@ export default function App() {
             </p>
 
             <Figure n="1" src="01_denial_rate_timeseries.png"
+                    alt="Line chart showing the initial H-1B denial rate peaking at 24.3 percent in FY2018 and falling to 2.2 percent in FY2022; continuing-petition rates follow the same pattern at lower levels."
                     title="Initial and continuing H-1B denial rates by fiscal year, FY2017 to FY2023">
               Initial and continuing denial rates move together at roughly 2:1. The
               timing tracks the <em>Buy American, Hire American</em> adjudication posture
@@ -220,7 +221,7 @@ export default function App() {
             <h2 className="eyebrow"><span className="num">04</span> The result</h2>
             <div className="col">
               <h2 style={{ fontSize: "clamp(1.9rem, 5vw, 2.9rem)", marginBottom: "1.3rem" }}>
-                Nothing learned before the regime change survives it.
+                A good within-period model misses FY2022 badly.
               </h2>
               <p className="lede">
                 Trained on FY2017–FY2021 and asked to predict FY2022, both models do
@@ -247,6 +248,7 @@ export default function App() {
             </div>
 
             <Figure n="2" src="09_temporal_failure.png"
+                    alt="Line chart comparing actual and predicted denial rates. The model follows its training years but predicts 11.6 percent for FY2022, when the observed rate is 2.2 percent."
                     title="Actual versus predicted mean denial rate by fiscal year for the temporal model">
               The model tracks the years it trained on and then fails to follow the
               collapse. Held-out FY2022 is shaded.
@@ -260,7 +262,7 @@ export default function App() {
             <h2 className="eyebrow">Wages</h2>
             <div className="col">
               <h3 style={{ fontSize: "1.6rem", marginBottom: "1.1rem" }}>
-                The typical sponsor pays the floor, exactly
+                Many sponsored jobs cluster near the wage floor
               </h3>
               <p>
                 The median offered-to-prevailing wage ratio is <strong>1.035</strong>, and
@@ -269,13 +271,14 @@ export default function App() {
                 in 2017 to 60.8% in 2022, but remains a majority in every year.
               </p>
               <p>
-                That is the Costa and Hira (2020) wage-arbitrage finding, reproduced here
-                at employer grain and stable across all six years rather than a feature of
-                one.
+                This pattern is consistent with Costa and Hira's (2020) account of wage
+                arbitrage. In these data, the concentration appears at the employer-year
+                level and in each of the six full fiscal years.
               </p>
             </div>
 
             <Figure n="3" src="10_11_wage_panels.png"
+                    alt="Two-panel chart showing offered wages concentrated near prevailing wages and the share of positions at wage levels I or II declining from 79.1 percent in FY2017 to 60.8 percent in FY2022."
                     title="Offered wages and prevailing-wage levels among exact USCIS–DOL matches">
               The left panel shows offered pay relative to prevailing pay; the right
               panel shows the position-weighted share at wage levels I or II by year.
@@ -319,20 +322,24 @@ export default function App() {
 
             <div className="gallery">
               <Figure n="4" src="12_denial_by_wage_band.png"
+                      alt="Bar chart showing a non-monotonic relationship between wage ratio and denial: 14.9 percent at or below the prevailing wage and 21.3 percent just above it."
                       title="Initial denial rate by band of offered wage relative to prevailing wage">
                 Denial peaks just above the prevailing wage, not at it: 14.9% at the
                 floor against 21.3% in the 1.00–1.05 band. The gradient is not monotonic.
               </Figure>
               <Figure n="5" src="14_shap_bar_wages.png"
+                      alt="Horizontal bar chart ranking the wage-augmented LightGBM model's predictors by mean absolute SHAP value."
                       title="Mean absolute SHAP feature importance with wage features included">
                 What the model actually leans on once wages are available.
               </Figure>
               <Figure n="6" src="05_size_band.png"
+                      alt="Bar chart showing that initial denial rates vary across employer petition-volume bands but do not rise or fall monotonically with sponsor size."
                       title="Initial denial rate by employer petition-volume band">
                 Denial is not monotonic in sponsor size, so the screening prediction
                 receives only partial support.
               </Figure>
               <Figure n="7" src="03_sector_bars.png"
+                      alt="Bar chart showing initial petition volume and denial rates by industry; professional and technical services has both the largest volume and highest denial rate."
                       title="Initial denial rate by industry sector">
                 Professional and technical services carries both the most petitions and
                 the highest denial rate.
@@ -347,7 +354,7 @@ export default function App() {
             <h2 className="eyebrow"><span className="num">05</span> The takeaway</h2>
             <div className="col">
               <h2 style={{ fontSize: "clamp(1.9rem, 5vw, 2.9rem)", marginBottom: "1.4rem" }}>
-                A lottery you can partly predict, inside a regime you cannot.
+                Prediction worked within a policy period, not across one.
               </h2>
               <p>
                 Three findings, in the order they matter.
@@ -355,9 +362,8 @@ export default function App() {
               <p>
                 <strong>One.</strong> Denial is modestly predictable from employer
                 characteristics — AUC around 0.80. Size, sponsorship history and industry
-                genuinely sort petitions. A system that is nominally a worker-level
-                lottery behaves, at the adjudication stage, like an employer-level sorting
-                mechanism.
+                genuinely sort employer-years. Adjudication outcomes are not randomly
+                distributed across employers, even after the cap lottery has taken place.
               </p>
               <p>
                 <strong>Two.</strong> That predictability does not survive a policy
@@ -401,7 +407,7 @@ export default function App() {
             <p>Bourveau, T., et al. (2025). H-1B wage discounts within firms.</p>
             <p>Costa, D., &amp; Hira, R. (2020). <em>H-1B visas and prevailing wage levels</em>. EPI.</p>
             <p>Glennon, B. (2024). How do restrictions on high-skilled immigration affect offshoring?</p>
-            <p>Ke, R., &amp; Qiao, S. (2021). Predicting LCA certification outcomes.</p>
+            <p>Ke, R., &amp; Qiao, S. (2019). Predicting LCA certification outcomes.</p>
             <p>Lipsky, M. (1980). <em>Street-Level Bureaucracy</em>.</p>
             <p>Mayda, A. M., et al. (2020). The effect of the H-1B quota on employment.</p>
             <p>Peri, G., Shih, K., &amp; Sparber, C. (2015). STEM workers, H-1B visas, and productivity.</p>

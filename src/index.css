@@ -103,7 +103,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* --- masthead ----------------------------------------------------------- */
 .masthead {
-  padding: 1.4rem 0 0;
+  padding-block-start: 1.4rem;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -179,14 +179,14 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .field-scrub {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0;
   border-top: 1px solid var(--rule);
-  flex-wrap: wrap;
 }
 .field-scrub button {
-  flex: 1 1 0;
-  min-width: 4.2rem;
+  min-width: 0;
+  min-height: 44px;
   appearance: none;
   background: none;
   border: 0;
@@ -220,6 +220,7 @@ img { max-width: 100%; height: auto; display: block; }
   max-width: 62ch;
 }
 .figure figcaption b { color: var(--ink); font-weight: 700; letter-spacing: 0.06em; }
+.figure-title { color: var(--ink); font-weight: 700; }
 
 /* --- data tables -------------------------------------------------------- */
 .table-scroll { overflow-x: auto; margin: 2rem 0; }
@@ -279,6 +280,7 @@ tr.emph td { color: var(--ink); font-weight: 700; }
 .night .fine { color: #8f98a8; }
 .night .figure figcaption { color: #8f98a8; border-top-color: #2b3546; }
 .night .figure figcaption b { color: #fff; }
+.night .figure-title { color: #fff; }
 .night table th { color: #8f98a8; }
 .night table th, .night table td { border-bottom-color: #2b3546; }
 .night tr.emph td { color: #fff; }
@@ -355,7 +357,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 
 @media (max-width: 30rem) {
   .hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
-  .field-scrub button { min-width: 3.4rem; font-size: 0.7rem; padding-inline: 0.2rem; }
+  .field-scrub button { font-size: 0.66rem; padding-inline: 0.1rem; }
   .field-readout .rate-label { max-width: none; }
   .join-row { grid-template-columns: 4.2rem 1fr; }
   .refs { columns: 1; }

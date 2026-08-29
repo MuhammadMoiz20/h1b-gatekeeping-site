@@ -22,7 +22,8 @@ export default function Rail() {
   return (
     <nav className="rail" aria-label="Sections">
       {STEPS.map(([id, label]) => (
-        <a key={id} href={`#${id}`} className={on === id ? "on" : undefined}>{label}</a>
+        <a key={id} href={`#${id}`} className={on === id ? "on" : undefined}
+           aria-current={on === id ? "location" : undefined}>{label}</a>
       ))}
     </nav>
   );
