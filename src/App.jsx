@@ -129,7 +129,7 @@ export default function App() {
                 firms.
               </p>
               <p className="fine">
-                Diagnosis, not excuse: half of the unmatched rows have an employer that
+                Diagnosis, not excuse: about two in five (41.6%) of the unmatched rows have an employer that
                 <em> is</em> in the DOL data, just under a different fiscal year — an LCA
                 is certified months before the petition it supports. Relaxing the join to
                 ±1 year would reach 82.7% of employer-years. It was not adopted here because
@@ -165,7 +165,7 @@ export default function App() {
               <p>
                 The target is the share of an employer-year's initial petitions that were
                 denied. It is extremely lumpy — 79.7% of employer-years are exactly zero
-                and 9.3% are exactly one, because most employers file a single petition
+                and 8.9% are exactly one, because most employers file a single petition
                 and a single petition can only be approved or denied. So a binary
                 "any denial" classifier is fitted alongside the continuous rate.
               </p>
@@ -322,9 +322,9 @@ export default function App() {
 
             <div className="gallery">
               <Figure n="4" src="12_denial_by_wage_band.png"
-                      alt="Bar chart showing a non-monotonic relationship between wage ratio and denial: 14.9 percent at or below the prevailing wage and 21.3 percent just above it."
+                      alt="Bar chart showing a non-monotonic relationship between wage ratio and denial: 14.8 percent at or below the prevailing wage and 21.3 percent just above it."
                       title="Initial denial rate by band of offered wage relative to prevailing wage">
-                Denial peaks just above the prevailing wage, not at it: 14.9% at the
+                Denial peaks just above the prevailing wage, not at it: 14.8% at the
                 floor against 21.3% in the 1.00–1.05 band. The gradient is not monotonic.
               </Figure>
               <Figure n="5" src="14_shap_bar_wages.png"
@@ -339,10 +339,11 @@ export default function App() {
                 receives only partial support.
               </Figure>
               <Figure n="7" src="03_sector_bars.png"
-                      alt="Bar chart showing initial petition volume and denial rates by industry; professional and technical services has both the largest volume and highest denial rate."
+                      alt="Bar chart showing initial petition volume and denial rates by industry; professional and technical services has by far the largest volume and an above-average 17.9 percent denial rate, while the highest rates are in the small accommodation and food (26.6 percent) and agriculture (20.4 percent) sectors."
                       title="Initial denial rate by industry sector">
-                Professional and technical services carries both the most petitions and
-                the highest denial rate.
+                Professional and technical services files by far the most initial petitions
+                and is denied 17.9% of the time; the highest rates sit in small sectors,
+                accommodation and food (26.6%) and agriculture (20.4%).
               </Figure>
             </div>
           </div>
